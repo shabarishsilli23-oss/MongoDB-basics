@@ -1,0 +1,49 @@
+# Connect to local MongoDB
+mongosh
+
+# Show available databases
+show dbs
+
+# Select/create a database
+use collegeDB
+
+# Create a collection and insert a document
+db.students.insertOne({
+   rollNo: 101,
+   name: "Ananya",
+   course: "MCA",
+   semester: 4
+})
+
+# List collections
+show collections
+
+# Insert multiple documents
+db.students.insertMany([
+   { rollNo: 102, name: "Rahul", course: "MCA", semester: 4 },
+   { rollNo: 103, name: "Meera", course: "MCA", semester: 4 }
+])
+
+# Read all documents
+db.students.find()
+
+# Read selected documents
+db.students.find({ course: "MCA" })
+
+# Update one document
+db.students.updateOne(
+  { rollNo: 101 },
+  { $set: { semester: 5 } }
+)
+
+# Delete one document
+db.students.deleteOne({ rollNo: 103 })
+
+# Count remaining documents
+db.students.countDocuments()
+
+# Drop the collection (optional cleanup)
+# db.students.drop()
+
+# Drop the database (optional cleanup)
+# db.dropDatabase()
